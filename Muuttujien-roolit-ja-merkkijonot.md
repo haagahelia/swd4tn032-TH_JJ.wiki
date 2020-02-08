@@ -1,5 +1,3 @@
-# Muuttujien roolit/luonteet
-
 "Think like a programmer" vs. "Think like a computer"
 * ratkaistaan ongelmia hyödyntäen tunnettuja malleja (pattern)
 * koodataan ihmisiä ajatellen, ei konetta
