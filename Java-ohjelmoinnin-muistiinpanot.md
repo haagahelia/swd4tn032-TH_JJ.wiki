@@ -1,0 +1,8 @@
+1. [Etusivu](/haagahelia/swd4tn032-TH_JJ/wiki)
+1. [Ohjelmoinnin aloitus](/haagahelia/swd4tn032-TH_JJ/wiki/Ohjelmoinnin-aloitus)
+1. [Totuusarvot ja ehtolauseet](/haagahelia/swd4tn032-TH_JJ/wiki/Totuusarvot-ja-ehtolauseet)
+1. [Toistorakenteet](/haagahelia/swd4tn032-TH_JJ/wiki/Toistorakenteet)
+1. [Muuttujien roolit ja merkkijonot](/haagahelia/swd4tn032-TH_JJ/wiki/Muuttujien-roolit-ja-merkkijonot)
+1. [Listat](/haagahelia/swd4tn032-TH_JJ/wiki/Listat)
+1. [Taulukot (arrays)](/haagahelia/swd4tn032-TH_JJ/wiki/Taulukot-(arrays))
+1. [Metodit](/haagahelia/swd4tn032-TH_JJ/wiki/Metodit)
