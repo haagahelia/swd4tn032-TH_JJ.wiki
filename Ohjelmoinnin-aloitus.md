@@ -253,15 +253,14 @@ Liukulukujen laskuvirhe ei niinkään liity Javaan, vaan yleisesti siihen, miten
 
 ### Aritmeettiset operaatiot
 
-```
 Operaattori | Käyttötarkoitus
 ------------|----------------
-+           | Yhteenlasku (myös merkkijonojen yhdistäminen)
--           | Vähennyslasku
-*           | Kertolasku
+\+          | Yhteenlasku (myös merkkijonojen yhdistäminen)
+\-          | Vähennyslasku
+\*          | Kertolasku
 /           | Jakolasku
 %           | Jakojäännös
-```
+
 
 Lähde: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html
 
