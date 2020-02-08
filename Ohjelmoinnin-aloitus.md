@@ -1,5 +1,3 @@
-# Ohjelman suorittaminen, muuttujat, syötteen lukeminen ja ehtolauseet
-
 Kurssin aloitus:
 
 * Kurssille hyväksyminen ja läsnäololista
