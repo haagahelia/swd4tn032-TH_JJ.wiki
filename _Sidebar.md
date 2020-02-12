@@ -6,6 +6,8 @@
 1. [Listat](/haagahelia/swd4tn032-TH_JJ/wiki/Listat)
 1. [Taulukot (arrays)](/haagahelia/swd4tn032-TH_JJ/wiki/Taulukot-(arrays))
 1. [Metodit](/haagahelia/swd4tn032-TH_JJ/wiki/Metodit)
+1. [Ajan käsittely](/haagahelia/swd4tn032-TH_JJ/wiki/Ajan-k%C3%A4sittely-Javassa)
+
 
 
 
