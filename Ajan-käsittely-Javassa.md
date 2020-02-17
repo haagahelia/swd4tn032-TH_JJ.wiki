@@ -142,6 +142,21 @@ Tarvitset ainakin nämä:
 * DateTimeFormatter, (d.M.yyyy)
 * Period
 
+# Java-ohjelman kääntäminen ja suorittaminen komentoriviltä
+
+Oppitunnilla käytettiin aikaisemmin kirjoitettua esimerkkiohjelmaa `viikko3/listat/th/KaupungitVerkosta.java`, joka käännettiin `javac`-komennolla komentorivillä class-tiedostoksi:
+
+```
+$ javac viikko3/listat/th/KaupungitVerkosta.java
+```
+Edellä käytetty komento kääntää Java-lähdekoodit suoritettavaksi tavukoodiksi `viikko3/listat/th/KaupungitVerkosta.class`-tiedostoon. Tämä tiedosto voidaan suorittaa `java`-komennolla seuraavasti:
+
+```shell
+java viikko3.listat.th.KaupungitVerkosta
+```
+
+Edellä esitetyt komennot tulee antaa Java-pakettien juurihakemistossa, eli esimerkkiprojektissa `src`-hakemistossa.
+
 ---
 
 Tämän oppimateriaalin on kehittänyt Teemu Havulinna ja se on lisensoitu [Creative Commons BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) -lisenssillä. 
