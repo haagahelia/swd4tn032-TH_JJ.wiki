@@ -155,6 +155,8 @@ Edellä käytetty komento kääntää Java-lähdekoodit suoritettavaksi tavukood
 java viikko3.listat.th.KaupungitVerkosta
 ```
 
+Huomaa, että lähdekoodia käännettäessä annetaan tiedoston polku ja tiedostopääte (.java). Vaikka käännettäessä ja suoritettessa molemmissa esiintyy pakettien ja luokan nimet, on eri komennoissa niillä eri merkitys. Ohjelmaa suoritettaessa kyse ei ole enää tiedoston polusta ja nimestä, vaan Java-paketeista ja Java-luokan nimestä. Tämän vuoksi myöskään `java`-komennolle ei anneta tiedostopäätettä.
+
 Edellä esitetyt komennot tulee antaa Java-pakettien juurihakemistossa, eli esimerkkiprojektissa `src`-hakemistossa.
 
 ---
