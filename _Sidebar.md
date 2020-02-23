@@ -7,7 +7,7 @@
 1. [Taulukot (arrays)](/haagahelia/swd4tn032-TH_JJ/wiki/Taulukot-(arrays))
 1. [Metodit](/haagahelia/swd4tn032-TH_JJ/wiki/Metodit)
 1. [Ajan käsittely ja ohjelman kääntäminen](/haagahelia/swd4tn032-TH_JJ/wiki/Ajan-k%C3%A4sittely-ja-ohjelman-k%C3%A4%C3%A4nt%C3%A4minen)
-1. [Olio-ohjelmointi](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Olio-ohjelmointi)
+1. [Olio-ohjelmointi](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Oliot)
 
 
 
