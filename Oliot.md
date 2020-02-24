@@ -10,6 +10,11 @@ Olioiden ja luokkien käyttötapa riippuu monista seikoista. Jos pankkisovelluks
 
 Tällä opintojaksolla keskitymme aluksi luokkien ja olioiden hyödyntämiseen datan mallintamisessa, eli teemme luokkia, jotka vastaavat joitain reaalimaailman käsitteitä. Jatkokurssilla olio-ohjelmointia sovelletaan esimerkiksi olioina, joiden tarkoitus on toimia vuorovaikutuksessa tietokannan ja verkkoselainten kanssa.
 
+## Suositeltavaa luettavaa
+
+Johdatus olio-ohjelmointiin: https://ohjelmointi-19.mooc.fi/osa-4/2-johdatus-olio-ohjelmointiin
+
+Luokka ja olio: https://ohjelmointi-19.mooc.fi/osa-4/3-luokka-ja-olio
 
 ## Tiedon mallintaminen
 
