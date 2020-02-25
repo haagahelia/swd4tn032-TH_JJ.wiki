@@ -585,7 +585,8 @@ class Yhteystieto {
 
     @Override
     public String toString() {
-        return this.nimi + " (" + this.email + ")";    }
+        return this.nimi + " (" + this.email + ")";
+    }
 }
 ```
 
