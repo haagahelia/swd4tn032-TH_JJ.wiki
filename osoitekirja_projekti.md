@@ -16,7 +16,7 @@ https://github.com/haagahelia/swd4tn032-TH_JJ/tree/master/src/viikko5/oliot/addr
 
 * search(String keyword)
 * add(Contact newContact)
-* remove(Contact removed)
+* remove(String keyword)
 * list() // palauttaa merkkijonon koko sisällöstä
 * (load)
 * (save)
