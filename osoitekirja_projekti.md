@@ -21,3 +21,9 @@ https://github.com/haagahelia/swd4tn032-TH_JJ/tree/master/src/viikko5/oliot/addr
 * (load)
 * (save)
 
+## Ominaisuudet 2.3.2020
+
+* Osoitekirjan muodostaminen *järkeväksi* merkkijonoksi
+* Osoitekirjan tulostaminen nimien mukaisessa aakkosjärjestyksessä
+* Yhteystietojen vertailu (`Contact.equals`)
+* Osoitekirjaan lisääminen vain, jos sama yhteystieto ei ole vielä osoitekirjassa (`List.contains`)
