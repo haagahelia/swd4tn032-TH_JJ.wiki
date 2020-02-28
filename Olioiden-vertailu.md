@@ -102,7 +102,7 @@ System.out.println(nimet); // [Aatami, Arja, Maija, Matti]
 
 ## Miten Java järjesti oliot?
 
-Collections.sort kutsuu jokaisen listan arvon compareTo-metodia, ja järjestää arvot vertailujen tulosten mukaan:
+`Collections.sort` kutsuu jokaisen listan arvon `compareTo`-metodia, ja järjestää arvot vertailujen tulosten mukaan:
 
 ```java
 String eka = "Maija";
@@ -163,7 +163,7 @@ Collections.sort(nesteet, Comparator.comparing(String::toLowerCase));
 System.out.println(nesteet); // Oikein: [bensa, Limu, maito, Vesi]
 ```
 
-Toteuta sen jälkeen `Contact`-olioiden järjestäminen aakkosjärjestykseen nimen mukaan siten, että `Comparator.comparing`-metodi saa parametrinaan metodiviittauksen `Contact`-luokan `getName`-metodiin.
+Toteuta nyt kurssin esimerkkiprojektiin `Contact`-olioiden järjestäminen aakkosjärjestykseen nimen mukaan siten, että `Comparator.comparing`-metodi saa parametrinaan metodiviittauksen `Contact`-luokan `getName`-metodiin.
 
 ---
 
