@@ -1,6 +1,4 @@
-# Olioiden vertailu ja järjestäminen
-
-## Olioiden samanlaisuus
+## Olioiden vertaileminen
 
 Kuten merkkijonoja käsiteltäessä huomasimme, merkkijonojen vertailu `==`-operaattorilla vertailee olioviittauksia eikä merkkijonojen sisältöä:
 
@@ -38,7 +36,9 @@ System.out.println(maito1.equals(maito2)); // false
 
 `maito1 == maito2`-vertailu ei toimi, koska operaatio vertailee **ovatko oliot samat**, eikä huomioi olioiden sisältöä lainkaan. 
 
-`maito1.equals(maito2)`-vertailu ei toimi, koska `equals` vertailee oletuksena olioita samalla tavalla kuin `==`. Voimme kuitenkin määritellä aivan oman tapamme vertailla `Tuote`-olioita määrittelemällä oman `equals`-metodin:
+### Oman `equals`-metodin toteuttaminen
+
+Edellä esitetty `maito1.equals(maito2)`-vertailu ei toimi, koska `equals` vertailee oletuksena olioita samalla tavalla kuin `==`. Voimme kuitenkin määritellä aivan oman tapamme vertailla `Tuote`-olioita määrittelemällä oman `equals`-metodin:
 
 ```java
 public class Tuote {
@@ -111,7 +111,7 @@ String toka = "Aatami";
 // Kutsutaan String-luokan compareTo-metodia:
 int tulos = eka.compareTo(toka);
 ```
-Jos se olio, jonka metodia kutsuttiin on järjestyksessä ensin, `compareTo` palauttaa negatiivisen luvun. Jos taas parametrina annettu olio en järjestyksessä ensin, `compareTo` palauttaa positiivisen luvun. Muussa tapauksessa palautetaan 0.
+Jos se olio, jonka metodia kutsuttiin on järjestyksessä ensin, `compareTo` palauttaa negatiivisen luvun. Jos taas parametrina annettu olio on järjestyksessä ensin, `compareTo` palauttaa positiivisen luvun. Muussa tapauksessa palautetaan 0.
 
 Edellä oleva rivi `"Maija".compareTo("Aatami")` palauttaa arvon 12, eli `"Maija"` on aakkosissa `"Aatami"`:n jälkeen.
 
@@ -130,7 +130,7 @@ if (tulos < 0) {
 Edellä esitetyillä arvoilla "Maija" ja "Aatami" yllä oleva koodi tulostaa `Maija > Aatami`.
 
 
-## Edistyneemmät vertailut (edistynyttä sisältöä 🌶️)
+## Itse määritelty vertailuoperaatio (edistynyttä sisältöä 🌶️)
 
 Merkkijonojen vertailu ei kuitenkaan huomioi luonnostaan oikein eri kirjainkokoja tai eri kielissä olevia paikallisia merkkejä (ä, ö, å):
 
@@ -151,9 +151,10 @@ System.out.println(nesteet); // Oikein: [bensa, Limu, maito, Vesi]
 
 Yllä siis `Collections.sort`-metodille annetaan toisena parametrina `String::compareToIgnoreCase`, joka on ns. **metodiviittaus**. Metodiviittauksen avulla `sort` käyttää vertailemiseen muuta metodia kuin oletuksena käytettävää `compareTo`-metodia. Lue lisää osoitteesta: https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html
 
-## Vertailu käyttäen omien luokkien oliometodeja (edistynyttä sisältöä 🌶️🌶️)
 
-Tutustu Javan `Comparator.comparing`-metodiin, jonka avulla voit määritellä vertailijan kutsumaan mitä tahansa oman luokkasi metodia olioiden järjestämiseksi: https://www.baeldung.com/java-8-comparator-comparing. Tällä kurssilla sinun ei kannata lukea kohtaa [3.1. Key Selector Variant](https://www.baeldung.com/java-8-comparator-comparing#1-key-selector-variant) pidemmälle.
+## Listan järjesteleminen omilla luokilla (edistynyttä sisältöä 🌶️🌶️)
+
+Tutustu Javan `Comparator.comparing`-metodiin, jonka avulla voit määritellä vertailijan kutsumaan mitä tahansa oman luokkasi metodia olioiden järjestämiseksi: https://www.baeldung.com/java-8-comparator-comparing. Tällä kurssilla sinun kannattaa lukea artikkelista kohta [3.1. Key Selector Variant](https://www.baeldung.com/java-8-comparator-comparing#1-key-selector-variant) ja sitä aikaisemmat, mutta ei välttämättä tätä kohtaa pidemmälle.
 
 Kun vertailemme merkkijonoja, voisimme toteuttaa kirjainkoosta riippumattoman järjestämisen vertailemalla ainoastaan pienellä kirjoitettuja merkkijonoja. `Comparator.comparing`-metodille voidaan tässä tapauksessa antaa metodiviittaus `String::toLowerCase`, jolloin `sort` käyttää vertailussa `toLowerCase`-metodien palauttamia arvoja:
 
