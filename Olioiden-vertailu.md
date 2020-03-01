@@ -100,9 +100,19 @@ Collections.sort(nimet);
 System.out.println(nimet); // [Aatami, Arja, Maija, Matti]
 ```
 
-## Miten Java järjesti oliot?
+Nimet oli helppoa laittaa järjestykseen `Collections.sort`-metodin avulla!
 
-`Collections.sort` kutsuu jokaisen listan arvon `compareTo`-metodia, ja järjestää arvot vertailujen tulosten mukaan:
+
+## Miten Java järjesti oliot? 
+
+`Collections.sort` osasi järjestää merkkijonot kasvavaan järjestykseen, koska `String`-luokka on yhteensopiva `Comparable`-tyypin kanssa. Kaikki `Comparable`-oliot osaavat vertailla omaa järjestystään suhteessa toiseen saman luokan olioon. Tämä johtaa siihen, että `Collections.sort` osaa asetella merkkijonot oikeaan järjestykseen.
+
+
+### `compareTo`-metodi
+
+Kaikkiin `Comparable`-luokkiin on tehty valmiiksi `compareTo`-niminen metodi, jonka avulla voidaan vertailla kahden olion keskenäistä järjestystä. `Collections.sort` kutsuu sisäisesti jokaisen merkkijonon  `compareTo`-metodia ja järjestää arvot vertailujen tulosten mukaan.
+
+Voimme halutessamme myös itse kutsua `compareTo`-metodia ja tutkia sen tuloksia:
 
 ```java
 String eka = "Maija";
@@ -110,12 +120,26 @@ String toka = "Aatami";
 
 // Kutsutaan String-luokan compareTo-metodia:
 int tulos = eka.compareTo(toka);
-```
-Jos se olio, jonka metodia kutsuttiin on järjestyksessä ensin, `compareTo` palauttaa negatiivisen luvun. Jos taas parametrina annettu olio on järjestyksessä ensin, `compareTo` palauttaa positiivisen luvun. Muussa tapauksessa palautetaan 0.
 
-Edellä oleva rivi `"Maija".compareTo("Aatami")` palauttaa arvon 12, eli `"Maija"` on aakkosissa `"Aatami"`:n jälkeen.
+System.out.println(tulos); // tulostaa 12
+```
+
+`compareTo` palauttaa aina kokonaisluvun, josta päätellään, kumpi arvoista tulee järjestyksessä ensin. Jos se olio, jonka metodia kutsuttiin on järjestyksessä ensin, `compareTo` palauttaa negatiivisen luvun. Jos taas parametrina annettu olio on järjestyksessä ensin, `compareTo` palauttaa positiivisen luvun. Muussa tapauksessa palautetaan 0.
+
+Edellä oleva rivi `"Maija".compareTo("Aatami")` palauttaa arvon 12, eli `"Maija"` on aakkosissa `"Aatami"`:n jälkeen. Seuraavat esimerkit näyttävät kaikki kolme erilaista tulosta:
 
 ```java
+System.out.println("a".compareTo("x")); // -23 on negatiivinen, eli a tulee ennen x:ää
+System.out.println("w".compareTo("b")); // 21 on positiivinen, eli w tulee b:n jälkeen
+System.out.println("t".compareTo("t")); // tulos on nolla, eli merkkijonot ovat "yhtäsuuret"
+```
+
+Vertailun tulosta voidaan käyttää kuin mitä tahansa arvoa:
+
+```java
+String eka = "Maija";
+String toka = "Aatami";
+
 int tulos = eka.compareTo(toka);
 
 if (tulos < 0) {
@@ -127,44 +151,65 @@ if (tulos < 0) {
 }
 ```
 
-Edellä esitetyillä arvoilla "Maija" ja "Aatami" yllä oleva koodi tulostaa `Maija > Aatami`.
+Edellä esitetyillä arvoilla yllä oleva koodi tulostaa `Maija > Aatami`.
 
 
-## Itse määritelty vertailuoperaatio (edistynyttä sisältöä 🌶️)
+## Omien olioiden järjestäminen
 
-Merkkijonojen vertailu ei kuitenkaan huomioi luonnostaan oikein eri kirjainkokoja tai eri kielissä olevia paikallisia merkkejä (ä, ö, å):
+Jos yritämme järjestää oman `Contact`-luokan oliot `Collections.sort`-metodin avulla, saamme seuraavan virheilmoituksen:
+
+> The method sort(List<T>) in the type Collections is not applicable for the arguments (List<Contact>)
+
+Tämä johtuu siitä, että luokkamme ei ole yhteensopiva `Comparable`-tyypin kanssa. `Collections.sort`-metodi ei siis pysty vertailemaan olioitamme keskenään.
+
+Onneksi on myös muita helppoja tapoja vertailla ja järjestää olioita kuin `Comparable` ja `compareTo`.
+
+
+## Vaihtoehtoiset vertailuoperaatiot `Collections.sort`-metodilla
+
+Merkkijonojen vertailu `compareTo`-metodilla ei huomioi luonnostaan oikein eri kirjainkokoja tai eri kielissä olevia paikallisia merkkejä (ä, ö, å):
 
 ```java
-List<String> nesteet = Arrays.asList("maito", "Vesi", "bensa", "Limu");
+List<String> nesteet = Arrays.asList("maito", "Vesi", "ketsuppi", "bensa", "Limu");
 Collections.sort(nesteet);
 
-System.out.println(nesteet); // Väärin: [Limu, Vesi, bensa, maito]
+System.out.println(nesteet); // Väärin: [Limu, Vesi, bensa, ketsuppi, maito]
 ```
 
-Jos haluamme vaikuttaa järjestämisessä käytettävään logiikkaan, voimme määritellä vertailuoperaatiot myös itse:
+Onneksi `String`-luokasta löytyy tähän tarkoitukseen sopiva valmis `compareToIgnoreCase`-metodi. Kun haluamme käyttää tätä metodia oletusmetodin sijasta, voimme määritellä vertailussa käytettävän metodin `Collections.sort`-kutsun toisena parametrina:
 
 ```java
+// kerrotaan, että vertailussa halutaan käyttää String-luokan compareToIgnoreCase-metodia:
 Collections.sort(nesteet, String::compareToIgnoreCase);
 
-System.out.println(nesteet); // Oikein: [bensa, Limu, maito, Vesi]
+System.out.println(nesteet); // oikea aakkosjärjestys: [bensa, ketsuppi, Limu, maito, Vesi]
 ```
 
-Yllä siis `Collections.sort`-metodille annetaan toisena parametrina `String::compareToIgnoreCase`, joka on ns. **metodiviittaus**. Metodiviittauksen avulla `sort` käyttää vertailemiseen muuta metodia kuin oletuksena käytettävää `compareTo`-metodia. Lue lisää osoitteesta: https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html
+Yllä `Collections.sort`-metodille annetaan toisena parametrina `String::compareToIgnoreCase`, joka on ns. **metodiviittaus**. Metodiviittauksessa esiintyy ensin luokan nimi, sitten kaksi kaksoispistettä `::` ja lopuksi metodin nimi. Huomaa, että metodia **ei suoriteta** omassa koodissa, vaan se annetaan parametrina. **Siksi metodin nimen jälkeen ei kirjoiteta sulkuja** `()`.
+
+Metodiviittauksen avulla `sort` käyttää vertailemiseen antamaamme metodia oletuksena olevaa `compareTo`-metodia. Lue lisää osoitteesta: https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html
 
 
-## Listan järjesteleminen omilla luokilla (edistynyttä sisältöä 🌶️🌶️)
+## Listan järjesteleminen omilla luokilla (edistynyttä sisältöä 🌶️)
+
+Vaikka oma `Contact`-luokkamme ei ollut sellaisenaan yhteensopiva `Collections.sort`-metodin kanssa, voimme ohittaa tämän ongelman antamalla listan lisäksi vertailuoperaation.
 
 Tutustu Javan `Comparator.comparing`-metodiin, jonka avulla voit määritellä vertailijan kutsumaan mitä tahansa oman luokkasi metodia olioiden järjestämiseksi: https://www.baeldung.com/java-8-comparator-comparing. Tällä kurssilla sinun kannattaa lukea artikkelista kohta [3.1. Key Selector Variant](https://www.baeldung.com/java-8-comparator-comparing#1-key-selector-variant) ja sitä aikaisemmat, mutta ei välttämättä tätä kohtaa pidemmälle.
 
-Kun vertailemme merkkijonoja, voisimme toteuttaa kirjainkoosta riippumattoman järjestämisen vertailemalla ainoastaan pienellä kirjoitettuja merkkijonoja. `Comparator.comparing`-metodille voidaan tässä tapauksessa antaa metodiviittaus `String::toLowerCase`, jolloin `sort` käyttää vertailussa `toLowerCase`-metodien palauttamia arvoja:
+`Comparator.comparing`-metodille voidaan antaa metodiviittaus mihin tahansa metodiin, jolloin `sort` käyttää vertailussa juuri tuon metodin palauttamia arvoja. Voisimme sen avulla esimerkiksi järjestää merkkijonot pituusjärjestykseen vertailemalla merkkijonojen pituuksia, jotka selviävät `length()`-metodin avulla: `Comparator.comparing(String::length)`.
+
+`Collections.sort` siis käyttää järjestämisessä `Comparator`-oliota, joka vertaa merkkijonojen pituuksia toisiinsa:
 
 ```java
-Collections.sort(nesteet, Comparator.comparing(String::toLowerCase));
+// tehdään järjestely merkkijonojen length-metodin mukaan:
+Collections.sort(nesteet, Comparator.comparing(String::length));
 
-System.out.println(nesteet); // Oikein: [bensa, Limu, maito, Vesi]
+System.out.println(nesteet); // kasvava pituusjärjestys: [Limu, Vesi, bensa, maito, ketsuppi]
 ```
 
-Toteuta nyt kurssin esimerkkiprojektiin `Contact`-olioiden järjestäminen aakkosjärjestykseen nimen mukaan siten, että `Comparator.comparing`-metodi saa parametrinaan metodiviittauksen `Contact`-luokan `getName`-metodiin.
+### Contact-olioiden järjesteleminen nimen mukaan (edistynyttä sisältöä 🌶️)
+
+Toteuta nyt kurssin esimerkkiprojektiin `Contact`-olioiden järjestäminen aakkosjärjestykseen nimen mukaan siten, että `Comparator.comparing`-metodi saa parametrinaan metodiviittauksen `Contact`-luokan `getName`-metodiin. Älä turhaan huolehdi nimien kirjainkoosta, niiden huomioiminen tekee tehtävästä astetta haastavamman.
 
 ---
 
