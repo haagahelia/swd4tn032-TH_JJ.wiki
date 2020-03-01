@@ -61,6 +61,18 @@ public class Tuote {
 }
 ```
 
+Huomaa, että metodi ylikirjoittaa Javan standardikirjaston metodin, minkä vuoksi sen otsikon on oltava täsmälleen samanlainen kuin standardikirjastossa: `public boolean equals(Object toinen)`. Metodin on siis oltava julkinen oliometodi (ei static), joka palauttaa totuusarvon ja saa parametrinaan minkä tahansa toisen olion.
+
+Yllä olevassa esimerkkikoodissa `equals`-metodi on toteutettu siten, että siellä vertaillaan Tuote-olion ja annetun toisen olion merkkijonoesityksiä. Jos merkkijonot ovat samat, myös oliot tulkitaan samoiksi:
+
+```java
+@Override
+public boolean equals(Object toinen) {
+    // Vertaillaan olioiden merkkijonoesityksiä. Jos ovat samat, myös oliot tulkitaan samoiksi:
+    return this.toString().equals(toinen.toString());
+}
+```
+
 Nyt vertailu `equals`-metodilla tuottaa odotetun tuloksen:
 
 ```java
@@ -69,6 +81,19 @@ Tuote maito2 = new Tuote("Maito");
 
 System.out.println(maito1.equals(maito2)); // true
 ```
+
+**Huom!** Olioiden vertailu vertailemalla niiden merkkijonoesityksiä ei ole paras mahdollinen tapa vertailla olioiden samankaltaisuutta. Paremmat vertailut edellyttäisivät, että tutkisimme mitä tyyppiä metodin parametrina saama arvo `toinen` on:
+
+```java
+public boolean equals(Object toinen) {
+    // onko vertailtava toinen-olio myös Tuote vai jotain muuta tyyppiä?
+}
+```
+
+Tällä kurssilla emme kuitenkaan perehdy perintään ja tyyppimuunnoksiin, joiden ymmärtäminen olisi tarpeellista, mikäli haluaisimme selvittää toisen olion oikean tyypin ja käsitellä sitä `Tuote`-oliona.
+
+
+### `equals` ja `contains`
 
 `equals`-metodilla on Javan standardikirjastossa paljon muutakin käyttöä kuin kahden arvon vertailu. Sitä hyödynnetään mm. etsiessä olioita listoilta:
 
