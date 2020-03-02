@@ -1,13 +1,11 @@
 # Tiedostojen lukeminen ja kirjoittaminen
 
-## Tiedostoista ja suorituskyvystä
-
-Suurten tiedostojen käsittely saattaa aiheuttaa merkittäviä suorituskykyhaasteita:
+Suurten tiedostojen käsittely ohjelmallisesti saattaa aiheuttaa merkittäviä suorituskykyhaasteita:
 
 * kirjoittaessa tiedostoon yksittäiset kirjoitus- ja lukuoperaatiot ovat hitaita
 * luettaessa tiedostosta koko sisällön lukeminen kerralla voi viedä paljon muistia.
 
-Tiedostoja käsitellään usein erilaisten puskurien avulla:
+Suorituskykyhaasteiden vuoksi tiedostoja käsitellään usein erilaisten puskurien avulla:
 
 * puskuriin voidaan kirjoittaa dataa pienissäkin palasissa, mutta puskurin sisältö tallennetaan levylle isommissa erissä
 * tiedostoa luetaan kerralla isompi erä puskuriin, josta siitä hyödynnetään esim. rivi kerrallaan.
@@ -15,9 +13,11 @@ Tiedostoja käsitellään usein erilaisten puskurien avulla:
 Vastaavia haasteita ja ratkaisuja hyödynnetään myös mm. tietoliikenneyhteyksissä.
 
 
-## Tiedostojen käsittely 
+## java.nio.file.Files
 
 Jos kirjoitettavaa tai luettavaa on kohtuullinen määrä, ei puskureita ole välttämätöntä käyttää. Tiedosto voidaan kirjoittaa kerralla esimerkiksi listasta merkkijonoja tai tiedosto voidaan lukea listaksi merkkijonoja. Yksinkertainen standardikirjaston luokka tiedostojen lukemiseen ja kirjoittamiseen on [java.nio.file.Files](https://docs.oracle.com/javase/9/docs/api/java/nio/file/Files.html).
+
+Files-luokan käyttämiseksi tarvitset tyypillisesti seuraavat `import`-komennot:
 
 ```java
 // Tiedoston alun import-käskyt:
@@ -75,8 +75,34 @@ Rivi 1
 Rivi 2
 ```
 
+## CSV-tiedostot
 
-# MerkistÃ◦t (merkistöt)
+Taulukkomuotoisen tiedon tallentamiseen yksinkertaisina tekstitiedostoina käytetään usein CSV-tiedostoja. 
+
+> CSV (lyhenne sanoista comma-separated values) on tiedostomuoto, jolla tallennetaan yksinkertaista taulukkomuotoista tietoa tekstitiedostoon. Tiedostomuoto on ollut kauan käytössä, mutta vasta vuonna 2005 määritteli RFC 4180 tarkemmin formaatin muodon sekä sen MIME-tyypin.
+>
+> CSV on toteutukseltaan tekstitiedosto, jonka taulukkorakenteen eri kentät on eroteltu toisistaan pilkuilla ja rivinvaihdoilla. Jos jokin kenttä sisältää erikoismerkkejä, kyseinen kenttä ympäröidään pystysuorilla lainausmerkeillä ("). Ensimmäisellä rivillä voi olla kenttien selitykset samassa muodossa kuin mitä itse tiedot ovat.
+>
+> Wikipedia, https://fi.wikipedia.org/wiki/CSV
+
+[Wikipedian esimerkissä](https://fi.wikipedia.org/wiki/CSV) autojen tiedot on esitetty tallennettuna seuraavassa CSV-muodossa:
+
+```
+Vuosi,Merkki,Malli,Pituus
+1997,Ford,E350,"2,34"
+2000,Mercury,Cougar,"2,38"
+```
+
+[Sama data](https://fi.wikipedia.org/wiki/CSV) on esitettävissä myös taulukkomuodossa:
+
+Vuosi	| Merkki	| Malli     | Pituus
+--------|-----------|-----------|-------
+1997	| Ford      | E350      | 2,34
+2000	| Mercury   | Cougar    | 2,38
+
+Koska CSV-tiedostot on helposti koneluettavia ja -kirjoitettavia, hyvin monet ohjelmat tukevat niitä tiedon tallennusmuotonaan.
+
+## MerkistÃ◦t (merkistöt)
 
 Eri kielialueilla on perinteisesti ollut tarve hyvin erilaisille kirjainmerkeille. Siksi niissä on kehitetty erilaisia merkistöjä, joissa tietyllä bittijonolla on eri keskenään eri merkitys. Nykypäivänä suositellaan käytettäväksi UTF-8 -nimistä merkistöä, joka sisältää merkittävän osan maailmalla käytetyistä merkeistä, kuten 請 ja ✌️. UTF-8:n suosio on noussut erittäin voimakkaasti ja myös tämä tiedosto on kirjoitettu UTF-8:lla.
 
