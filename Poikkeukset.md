@@ -109,6 +109,16 @@ try {
 
 `System.err`:iä voidaan käyttää tulostamiseen kuten `System.out`:ia, mutta sitä käytetään ainoastaan virheiden tulostamiseen. Eclipsessä `System.err`-tietovirran tulosteet näytetään punaisella.
 
+```java
+// System.err
+System.err.println("System.err tulostetaan punaisella");
+
+// System.out
+System.out.println("System.out tulostetaan mustalla");
+```
+
+Edistyneemmissä ohjelmissa eri tietovirrat voidaan myös ohjata eri sijainteihin, esimerkiksi `System.err` voidaan kirjoittaa tiedostoon myöhempää tutkimista varten ja `System.out` tulostaa ruudulle.
+
 
 ## Poikkeusolion käyttäminen
 
