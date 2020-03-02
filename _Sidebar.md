@@ -1,4 +1,5 @@
-1. [Etusivu](/haagahelia/swd4tn032-TH_JJ/wiki)
+1. [Kurssin etusivu](https://github.com/haagahelia/swd4tn032-TH_JJ/)
+1. [Wikin etusivu](/haagahelia/swd4tn032-TH_JJ/wiki)
 1. [Ohjelmoinnin aloitus](/haagahelia/swd4tn032-TH_JJ/wiki/Ohjelmoinnin-aloitus)
 1. [Totuusarvot ja ehtolauseet](/haagahelia/swd4tn032-TH_JJ/wiki/Totuusarvot-ja-ehtolauseet)
 1. [Toistorakenteet](/haagahelia/swd4tn032-TH_JJ/wiki/Toistorakenteet)
