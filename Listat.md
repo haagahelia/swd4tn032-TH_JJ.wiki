@@ -38,14 +38,34 @@ Java osaa päätellä luotavan listan tyypin muuttujan tyypistä, joten voimme m
 ArrayList<String> merkkijonot = new ArrayList<>();
 ```
 
-Kaikki listatyypit ovat yhteensopivia "List"-tyypin kanssa, joten muuttujan tyypiksi voidaan määritellä yleisesti `List`:
+### Listojen ja listamuuttujien yhteensopivuus
+
+Kaikki listatyypit ovat yhteensopivia `List`-tyypin kanssa, joten **muuttujan tyypiksi voidaan määritellä yleisesti `List`**:
 
 ```java
-// List<String> -muuttujaan voidaan sijoittaa niin LinkedList- kuin ArrayList-listoja:
-List<String> yleinenMerkkijonoLista = new ArrayList<>();
+// List<String> -muuttujaan voidaan sijoittaa esim. LinkedList- ja ArrayList-listoja:
+List<String> merkkijonoLista = new ArrayList<>();
 ```
 
-Esimerkki kokonaisuudessaan:
+Muista, että tarvitset sekä `List`-tyypille että ArrayList-tyypille import-komennot luokan alkuun:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+```
+
+Jos muuttujan tyypiksi määriteltäisiin tarkasti `ArrayList<String>`, voisimme asettaa muuttujaan **ainoastaan** `ArrayList`-tyyppisen listan. Tällöin emme voisi käyttää esim. `List.of`-luontitapaa valmiin listan luomiseksi:
+
+```java
+// VIRHE: Type mismatch: cannot convert from List<String> to ArrayList<String>
+ArrayList<String> lista = List.of("sana", "toinen"); 
+```
+```java
+// Toimii, koska List<String> on yhteensopiva kaikkien merkkijonolistojen kanssa:
+List<String> lista = List.of("sana", "toinen"); 
+```
+
+## Esimerkki kokonaisuudessaan:
 
 ```java
 package viikko3.listat.th;
