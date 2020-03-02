@@ -130,7 +130,7 @@ try {
     int number = Integer.parseInt(syote);
     // ...
 
-} catch (NumberFormatException poikkeus) { // Varauduttavan poikkeuksen luokka on NumberFormatException
+} catch (NumberFormatException poikkeus) { // Catch-lohkon 'poikkeus' on muuttuja!
 
     // poikkeus.getMessage() palauttaa selkokielisen virheilmoituksen.
     System.err.println(poikkeus.getMessage()); 
