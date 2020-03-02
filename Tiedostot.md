@@ -20,11 +20,10 @@ Jos kirjoitettavaa tai luettavaa on kohtuullinen määrä, ei puskureita ole vä
 Files-luokan käyttämiseksi tarvitset tyypillisesti seuraavat `import`-komennot:
 
 ```java
-// Tiedoston alun import-käskyt:
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.charset.StandardCharsets;
+import java.nio.file.Files; // luokka tiedostojen käsittelyyn
+import java.nio.file.Paths; // luokka tiedostojen polkujen määrittelemiseksi
+import java.io.IOException; // poikkeusluokka virhetilanteita varten
+import java.nio.charset.StandardCharsets; // merkistöluokka, jossa yleisimmät merkistöt
 ```
 
 ## Tiedoston lukeminen
