@@ -10,6 +10,6 @@
 1. [Olio-ohjelmointi](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Oliot)
 1. [Olioiden vertailu](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Olioiden-vertailu)
 1. [Poikkeukset](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Poikkeukset)
-
+1. [Tiedostot](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Tiedostot)
 
 
