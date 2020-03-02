@@ -9,3 +9,4 @@
 1. [Ajan käsittely ja ohjelman kääntäminen](/haagahelia/swd4tn032-TH_JJ/wiki/Ajan-k%C3%A4sittely-ja-ohjelman-k%C3%A4%C3%A4nt%C3%A4minen)
 1. [Olio-ohjelmointi](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Oliot)
 1. [Olioiden vertailu](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Olioiden-vertailu)
+1. [Poikkeukset](https://github.com/haagahelia/swd4tn032-TH_JJ/wiki/Poikkeukset)
