@@ -75,6 +75,28 @@ Rivi 1
 Rivi 2
 ```
 
+
+# MerkistÃ◦t (merkistöt)
+
+Eri kielialueilla on perinteisesti ollut tarve hyvin erilaisille kirjainmerkeille. Siksi niissä on kehitetty erilaisia merkistöjä, joissa tietyllä bittijonolla on eri keskenään eri merkitys. Nykypäivänä suositellaan käytettäväksi UTF-8 -nimistä merkistöä, joka sisältää merkittävän osan maailmalla käytetyistä merkeistä, kuten 請 ja ✌️. UTF-8:n suosio on noussut erittäin voimakkaasti ja myös tämä tiedosto on kirjoitettu UTF-8:lla.
+
+![Share of web pages with different character encoding](https://upload.wikimedia.org/wikipedia/commons/c/c4/Utf8webgrowth.svg)
+
+By Chris55 - Own work, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=51421096
+
+Jotta ohjelmasi toimisi luotettavasti eri suoritusympäristöissä, kannattaa aina tiedostoja luettaessa ja kirjoitettaessa määritellä käytettävä merkistökoodaus:
+
+```java
+// Lukeminen:
+Files.readAllLines(tiedostonPolku, StandardCharsets.UTF_8);
+
+// Kirjoittaminen:
+Files.write(tiedostonPolku, rivit, StandardCharsets.UTF_8);
+```
+
+Määrittelemällä tiedostojen merkistökoodauksen itse vältät ongelmat, jotka johtuvat siitä, että saman kirjaimen bittiesitykset vaihtelevat eri käyttöjärjestelmien oletusmerkistöillä.
+
+
 ### Koodaustehtävä
 
 Kirjoita ohjelma `WordCount`, joka kysyy käyttäjältä tiedoston nimeä ja tulostaa kyseisessä tiedostossa olevien rivien, sanojen ja merkkien määrän. **Luettavan tiedoston on oltava Java-projektin juuressa.**
