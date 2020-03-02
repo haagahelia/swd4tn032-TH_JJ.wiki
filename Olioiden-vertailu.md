@@ -183,9 +183,9 @@ Edellä esitetyillä arvoilla yllä oleva koodi tulostaa `Maija > Aatami`.
 
 Jos yritämme järjestää oman `Contact`-luokan oliot `Collections.sort`-metodin avulla, saamme seuraavan virheilmoituksen:
 
-> The method sort(List<T>) in the type Collections is not applicable for the arguments (List<Contact>)
+> The method sort(List&lt;T&gt;) in the type Collections is not applicable for the arguments (List&lt;Contact&gt;)
 
-Tämä johtuu siitä, että luokkamme ei ole yhteensopiva `Comparable`-tyypin kanssa. `Collections.sort`-metodi ei siis pysty vertailemaan olioitamme keskenään.
+Tämä johtuu siitä, että **luokkamme ei ole yhteensopiva `Comparable`-tyypin kanssa**. `Collections.sort`-metodi ei siis pysty vertailemaan olioitamme keskenään.
 
 Onneksi on myös muita helppoja tapoja vertailla ja järjestää olioita kuin `Comparable` ja `compareTo`.
 
