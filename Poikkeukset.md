@@ -162,7 +162,6 @@ try {
 ## Koodaustehtävä
 
 Kirjoita luokka `KysyUudestaan` ja lisää siihen main-metodi. Main-metodissa sinun tulee kysyä käyttäjältä kokonaislukutyyppistä syötettä. Jos käyttäjä antaa syötteen, joka ei ole kelvollinen kokonaisluku, ohjelmasi tulee kysyä syötettä uudelleen esimerkkisuorituksen mukaisesti. Kun käyttäjä syöttää kelvollisen kokonaisluvun, ohjelmasi tulee tulostaa annettu luku esimerkkisuorituksen mukaisesti.
-Palauta lopuksi tehtävä Viopeen (tehtävä 1)
 
 ```
 Syötä kokonaisluku: sata
@@ -261,7 +260,7 @@ public void setNimi(String nimi) {
         throw new IllegalArgumentException("Nimi ei saa olla tyhjä");
     }
 
-    this.nimi = nimi; // tämä rivi suoritetaan vain, jos poikkeusta ei heitetty:
+    this.nimi = nimi; // tämä rivi suoritetaan vain, jos poikkeusta ei heitetty
 }
 ```
 
