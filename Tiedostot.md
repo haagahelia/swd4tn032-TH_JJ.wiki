@@ -74,12 +74,10 @@ Rivi 1
 Rivi 2
 ```
 
-## CSV-tiedostot
+## CSV-tiedostot (comma-separated values))
 
 Taulukkomuotoisen tiedon tallentamiseen yksinkertaisina tekstitiedostoina käytetään usein CSV-tiedostoja. 
 
-> CSV (lyhenne sanoista comma-separated values) on tiedostomuoto, jolla tallennetaan yksinkertaista taulukkomuotoista tietoa tekstitiedostoon. Tiedostomuoto on ollut kauan käytössä, mutta vasta vuonna 2005 määritteli RFC 4180 tarkemmin formaatin muodon sekä sen MIME-tyypin.
->
 > CSV on toteutukseltaan tekstitiedosto, jonka taulukkorakenteen eri kentät on eroteltu toisistaan pilkuilla ja rivinvaihdoilla. Jos jokin kenttä sisältää erikoismerkkejä, kyseinen kenttä ympäröidään pystysuorilla lainausmerkeillä ("). Ensimmäisellä rivillä voi olla kenttien selitykset samassa muodossa kuin mitä itse tiedot ovat.
 >
 > Wikipedia, https://fi.wikipedia.org/wiki/CSV
@@ -101,13 +99,112 @@ Vuosi	| Merkki	| Malli     | Pituus
 
 Koska CSV-tiedostot on helposti koneluettavia ja -kirjoitettavia, hyvin monet ohjelmat tukevat niitä tiedon tallennusmuotonaan.
 
+## Esimerkki CSV-tiedoston lukemisesta
+
+Tämä `CarCsvReader`-luokka käyttää Javan `Files`-luokka yllä esitetyn csv-tiedoston lukemiseksi ja sen tietojen muuttamiseksi Java-olioiksi:
+
+```java
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class CarCsvReader {
+
+    public static void main(String[] args) {
+        // Määritellään muuttuja try-lohkon ulkopuolella, jotta sitä voidaan käyttää
+        // try-lohkon jälkeen:
+        List<String> lines;
+
+        try {
+            Path csvPath = Paths.get("cars.csv");
+            lines = Files.readAllLines(csvPath, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+
+        // Ensimmäisellä rivillä on tiedoston otsikot:
+        String[] headers = lines.get(0).split(","); // "Vuosi", "Merkki" ja "Malli"
+
+        // Muutetaan taulukko listaksi, jotta voimme käyttää 'indexOf'-metodia:
+        List<String> headerList = Arrays.asList(headers);
+
+        // Selvitetään sarakkeiden indeksit. Indeksejä ei kannata kovakoodata, koska
+        // tiedoston rakenne saattaa vaihdella:
+        int yearIndex = headerList.indexOf("Vuosi");
+        int makeIndex = headerList.indexOf("Merkki");
+        int modelIndex = headerList.indexOf("Malli");
+
+        // Kerätään rivit Car-olioina tälle listalle:
+        List<Car> cars = new ArrayList<>();
+
+        // Hypätään otsikkorivi (0) yli ja aloitetaan riviltä 1:
+        for (int i = 1; i < lines.size(); i++) {
+            // Pilkotaan kukin rivi vuorollaan pilkkujen kohdista:
+            String[] row = lines.get(i).split(",");
+
+            // Luetaan riviltä halutut tiedot:
+            String year = row[yearIndex];
+            String make = row[makeIndex];
+            String model = row[modelIndex];
+
+            // Luodaan uusi Car-olio ja laitetaan talteen listalle:
+            cars.add(new Car(year, make, model));
+        }
+
+        /*
+         * Vaihtoehtoinen tapa listan läpikäyntiin ja arvojen tulostamiseen:
+         * 
+         * Listan forEach-metodille voidaan antaa operaatio, joka suoritetaan listan
+         * jokaiselle arvolle. Tässä suoritettavaksi operaatioksi annetaan
+         * metodiviittaus println-metodiin:
+         */
+        cars.forEach(System.out::println);
+    }
+}
+```
+
+Yllä oleva koodiesimerkki käyttää tätä `Car`-luokkaa auton tietojen mallintamiseen:
+
+```java
+public class Car {
+
+    private String year;
+    private String make;
+    private String model;
+
+    public Car(String year, String make, String model) {
+        this.year = year;
+        this.make = make;
+        this.model = model;
+    }
+
+    @Override
+    public String toString() {
+        return "Car [year=" + year + ", make=" + make + ", model=" + model + "]";
+    }
+}
+```
+
+Suoritettaessa yllä oleva ohjelma tekee seuraavat tulosteet:
+
+```
+Car [year=1997, make=Ford, model=E350]
+Car [year=2000, make=Mercury, model=Cougar]
+```
+
 ## MerkistÃ◦t (merkistöt)
 
-Eri kielialueilla on perinteisesti ollut tarve hyvin erilaisille kirjainmerkeille. Siksi niissä on kehitetty erilaisia merkistöjä, joissa tietyllä bittijonolla on eri keskenään eri merkitys. Nykypäivänä suositellaan käytettäväksi UTF-8 -nimistä merkistöä, joka sisältää merkittävän osan maailmalla käytetyistä merkeistä, kuten 請 ja ✌️. UTF-8:n suosio on noussut erittäin voimakkaasti ja myös tämä tiedosto on kirjoitettu UTF-8:lla.
+Eri kielialueilla on perinteisesti ollut tarve hyvin erilaisille kirjainmerkeille. Siksi niissä on kehitetty erilaisia merkistöjä, joissa tietyllä bittijonolla on keskenään eri merkitykset. Suosittelen vahvasti käyttämään tiedostojen tallentamisessa UTF-8 -nimistä merkistöä, joka sisältää merkittävän osan maailmalla käytetyistä merkeistä, kuten 請 ja ✌️. UTF-8:n suosio on noussut erittäin voimakkaasti ja myös tämä tiedosto on kirjoitettu UTF-8:lla:
 
 ![Share of web pages with different character encoding](https://upload.wikimedia.org/wikipedia/commons/c/c4/Utf8webgrowth.svg)
 
-By Chris55 - Own work, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=51421096
+*By Chris55 - Own work, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=51421096*
 
 Jotta ohjelmasi toimisi luotettavasti eri suoritusympäristöissä, kannattaa aina tiedostoja luettaessa ja kirjoitettaessa määritellä käytettävä merkistökoodaus:
 
@@ -118,9 +215,6 @@ Files.readAllLines(tiedostonPolku, StandardCharsets.UTF_8);
 // Kirjoittaminen:
 Files.write(tiedostonPolku, rivit, StandardCharsets.UTF_8);
 ```
-
-Määrittelemällä tiedostojen merkistökoodauksen itse vältät ongelmat, jotka johtuvat siitä, että saman kirjaimen bittiesitykset vaihtelevat eri käyttöjärjestelmien oletusmerkistöillä.
-
 
 ### Koodaustehtävä
 
