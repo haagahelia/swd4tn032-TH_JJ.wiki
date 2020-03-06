@@ -44,7 +44,9 @@ System.out.println(maito1.equals(maito2)); // false
 **Miksi yllä oleva koodi tulostaa kahdesti `false`?**
 
 * `maito1 == maito2`-vertailu ei toimi, koska operaatio vertailee **ovatko oliot samat**, eikä huomioi olioiden sisältöä lainkaan
-* `maito1.equals(maito2)` ei toimi, koska emme ole vielä toteuttaneet `equals`-metodia `Tuote`-olioiden vertailemiseksi. Tllä kutsumamme `equals`-metodi on siis Javan oletusmetodi, joka ei huomioi lainkaan oman luokkamme ominaisuuksia.
+* `maito1.equals(maito2)` ei toimi, koska emme ole vielä toteuttaneet `equals`-metodia `Tuote`-olioiden vertailemiseksi. 
+
+Yllä kutsumamme `equals`-metodi on siis **Javan oletusmetodi, joka ei huomioi lainkaan oman luokkamme ominaisuuksia**.
 
 ### Oman `equals`-metodin toteuttaminen
 
