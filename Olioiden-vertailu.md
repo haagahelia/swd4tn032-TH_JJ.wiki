@@ -190,9 +190,13 @@ int tulos = eka.compareTo(toka);
 System.out.println(tulos); // tulostaa 12
 ```
 
-`compareTo` palauttaa aina kokonaisluvun, josta päätellään, kumpi arvoista tulee järjestyksessä ensin. Jos se olio, jonka metodia kutsuttiin on järjestyksessä ensin, `compareTo` palauttaa negatiivisen luvun. Jos taas parametrina annettu olio on järjestyksessä ensin, `compareTo` palauttaa positiivisen luvun. Muussa tapauksessa palautetaan 0.
+`compareTo` palauttaa aina kokonaisluvun, josta päätellään, kumpi arvoista tulee järjestyksessä ensin:
 
-Edellä oleva rivi `"Maija".compareTo("Aatami")` palauttaa arvon 12, eli `"Maija"` on aakkosissa `"Aatami"`:n jälkeen. Seuraavat esimerkit näyttävät kaikki kolme erilaista tulosta:
+* Jos se olio, jonka metodia kutsuttiin on järjestyksessä ensin, `compareTo` palauttaa **negatiivisen luvun**.
+* Jos parametrina annettu olio on järjestyksessä ensin, `compareTo` palauttaa **positiivisen luvun**.
+* Muussa tapauksessa **palautetaan 0**.
+
+Edellä oleva rivi `"Maija".compareTo("Aatami")` palauttaa arvon **12**, eli `"Maija"` on aakkosissa `"Aatami"`:n jälkeen. Seuraavat esimerkit näyttävät kaikki kolme erilaista tulosta:
 
 ```java
 System.out.println("a".compareTo("x")); // -23 on negatiivinen, eli a tulee ennen x:ää
